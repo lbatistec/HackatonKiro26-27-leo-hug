@@ -1,0 +1,393 @@
+/*
+ * layout.css — Estructura de página mobile-first (Req 17.1, 17.2, 17.3, 17.6, 15.13).
+ *
+ * Puntos de ruptura:
+ *   - móvil:      < 768 px   (estilos por defecto)
+ *   - tableta:    768–1023 px  @media (min-width: 768px)
+ *   - escritorio: ≥ 1024 px  @media (min-width: 1024px)
+ *
+ * Contrato con js/ui/nav.js (tarea 1.3):
+ *   - En móvil, la lista .nav-principal__lista se oculta mientras el botón
+ *     .nav-principal__conmutador (inmediatamente anterior a la lista) tenga
+ *     aria-expanded="false" y se muestra con "true". No se usan clases de estado ni hidden.
+ *   - Desde 768 px el botón se oculta y la lista siempre es visible.
+ *   - El enlace de la vista activa lleva aria-current="page".
+ */
+
+/* ---------- Enlace «Saltar al contenido principal» (Req 15.3) ---------- */
+.saltar-contenido {
+  position: absolute;
+  inset-inline-start: var(--esp-2);
+  inset-block-start: -100vh;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil);
+  padding: var(--esp-2) var(--esp-4);
+  background-color: var(--primario);
+  color: var(--primario-texto);
+  font-weight: 700;
+  border-radius: var(--radio);
+  text-decoration: underline;
+}
+
+.saltar-contenido:visited {
+  color: var(--primario-texto);
+}
+
+.saltar-contenido:focus,
+.saltar-contenido:focus-visible {
+  inset-block-start: var(--esp-2);
+  color: var(--primario-texto);
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3) var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  background-color: var(--fondo);
+  border-block-end: 0.25rem solid var(--primario);
+}
+
+.cabecera__marca {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cabecera__inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: var(--tactil);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.cabecera__inicio:visited {
+  color: var(--texto);
+}
+
+.cabecera__inicio:hover .cabecera__nombre {
+  text-decoration: underline;
+}
+
+.logo {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.cabecera__nombre {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--primario);
+  overflow-wrap: anywhere;
+}
+
+/* Barra de accesibilidad: en móvil ocupa toda la fila y sus botones se reparten */
+.barra-accesibilidad {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  order: 2;
+}
+
+.barra-accesibilidad .boton--a11y {
+  flex: 1 1 auto;
+}
+
+.barra-accesibilidad__ayuda {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Navegación principal ---------- */
+.nav-principal {
+  flex: 1 1 100%;
+  order: 3;
+}
+
+.nav-principal__conmutador {
+  gap: var(--esp-2);
+}
+
+.nav-principal__icono {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.nav-principal__lista {
+  list-style: none;
+  margin: var(--esp-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+}
+
+.nav-principal__lista a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tactil);
+  padding: var(--esp-2) var(--esp-3);
+  color: var(--primario);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radio);
+  border-inline-start: 0.25rem solid transparent;
+}
+
+.nav-principal__lista a:visited {
+  color: var(--primario);
+}
+
+.nav-principal__lista a:hover {
+  text-decoration: underline;
+  background-color: var(--superficie);
+}
+
+/* Vista activa: no depende solo del color (borde + negrita + subrayado) */
+.nav-principal__lista a[aria-current="page"] {
+  color: var(--texto);
+  background-color: var(--superficie);
+  border-inline-start-color: var(--primario);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.15em;
+}
+
+/* Móvil: menú hamburguesa plegado mientras aria-expanded="false" (Req 17.3) */
+@media (max-width: 767.98px) {
+  .nav-principal__conmutador[aria-expanded="false"] + .nav-principal__lista {
+    display: none;
+  }
+}
+
+/* ---------- Contenido principal ---------- */
+main {
+  display: block;
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin-inline: auto;
+  padding: var(--esp-5) var(--esp-4) var(--esp-7);
+  min-width: 0;
+}
+
+/* Contenedor genérico de ancho limitado */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin-inline: auto;
+  padding-inline: var(--esp-4);
+}
+
+/* Secciones de vista */
+.seccion {
+  margin-block-end: var(--esp-6);
+}
+
+/* Barra de acciones (botones de una vista o formulario) */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  align-items: center;
+  margin-block: var(--esp-4);
+}
+
+/* Pila vertical con separación uniforme */
+.pila > * + * {
+  margin-block-start: var(--esp-4);
+}
+
+/* ---------- Rejillas mobile-first ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+}
+
+/* Accesos rápidos de la Portada y tarjetas resumen: se adaptan al ancho */
+.rejilla--auto {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+@media (min-width: 768px) {
+  .rejilla--2,
+  .rejilla--3,
+  .rejilla--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rejilla--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rejilla--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* Columna principal + lateral (p. ej. perfil del Donante) */
+  .rejilla--principal-lateral {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.rejilla > .ocupa-todo {
+  grid-column: 1 / -1;
+}
+
+/* Lista sin viñetas ni sangría (rejillas de tarjetas construidas con <ul>) */
+.lista-limpia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Portada (#/inicio) ---------- */
+.portada__mision {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Etiqueta de una cifra destacada en las tarjetas resumen */
+.tarjeta__etiqueta {
+  margin: 0;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+  padding: var(--esp-5) var(--esp-4);
+  background-color: var(--superficie);
+  border-block-start: 1px solid var(--borde-suave);
+  color: var(--texto);
+}
+
+.pie__legal ul {
+  list-style: none;
+  margin: 0 0 var(--esp-3);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+}
+
+.pie__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil);
+  padding-inline: var(--esp-2);
+}
+
+.pie__nota {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+/* Regiones aria-live: solo para lectores de pantalla (las vistas muestran sus propios mensajes) */
+.region-aviso {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Tableta (768–1023 px) ---------- */
+@media (min-width: 768px) {
+  .cabecera {
+    padding: var(--esp-3) var(--esp-5);
+  }
+
+  .logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .cabecera__nombre {
+    font-size: 1.25rem;
+  }
+
+  .barra-accesibilidad {
+    flex: 0 1 auto;
+    order: 1;
+    justify-content: flex-end;
+  }
+
+  .barra-accesibilidad .boton--a11y {
+    flex: 0 0 auto;
+  }
+
+  .barra-accesibilidad__ayuda {
+    text-align: end;
+  }
+
+  /* El botón hamburguesa solo existe en móvil (más específico que .boton de componentes.css) */
+  .nav-principal .nav-principal__conmutador {
+    display: none;
+  }
+
+  /* La lista se muestra siempre, sea cual sea aria-expanded */
+  .nav-principal__lista {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--esp-1) var(--esp-2);
+    margin-block-start: 0;
+  }
+
+  .nav-principal__lista a {
+    border-inline-start: 0;
+    border-block-end: 0.25rem solid transparent;
+    border-radius: var(--radio) var(--radio) 0 0;
+  }
+
+  .nav-principal__lista a[aria-current="page"] {
+    border-block-end-color: var(--primario);
+  }
+
+  main {
+    padding: var(--esp-6) var(--esp-5) var(--esp-7);
+  }
+
+  .pie {
+    padding: var(--esp-5);
+  }
+
+  .pie__legal ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-4);
+  }
+}
+
+/* ---------- Escritorio (≥ 1024 px) ---------- */
+@media (min-width: 1024px) {
+  .cabecera {
+    padding-inline: max(var(--esp-5), calc((100% - var(--ancho-contenido)) / 2 + var(--esp-5)));
+  }
+
+  main {
+    padding-inline: var(--esp-5);
+  }
+
+  .pie {
+    padding-inline: max(var(--esp-5), calc((100% - var(--ancho-contenido)) / 2 + var(--esp-5)));
+  }
+}

@@ -1,0 +1,116 @@
+/*
+ * temas.css — Tema normal y tema de alto contraste (Req 15.5, 15.6, 16.2).
+ *
+ * El tema se elige con el atributo data-tema en <html>:
+ *   - ausente o data-tema="normal": tokens por defecto definidos en base.css.
+ *   - data-tema="alto-contraste": tokens de esta hoja (texto ≥ 7:1, objetivo del Req 16.2).
+ * js/ui/accesibilidad.js (tarea 1.3) cambia el atributo y refleja el estado con aria-pressed.
+ */
+
+/* ---------- Tema normal ---------- */
+/* Explícito para que data-tema="normal" restablezca los valores aunque otra hoja los cambie. */
+html[data-tema="normal"] {
+  color-scheme: light;
+}
+
+/* ---------- Tema de alto contraste ---------- */
+/* Ratios medidos sobre --fondo (#000000). */
+html[data-tema="alto-contraste"] {
+  --fondo: #000000;
+  --superficie: #000000;
+  --texto: #FFFFFF;               /* 21:1 */
+  --texto-suave: #E6E6E6;         /* ≈ 16,7:1 */
+  --primario: #FFEB3B;            /* ≈ 17,2:1 */
+  --primario-hover: #FFF59D;      /* ≈ 18,8:1 */
+  --primario-texto: #000000;      /* texto sobre --primario ≈ 17,2:1 */
+  --enlace: #FFEB3B;
+  --enlace-visitado: #E1BEE7;     /* ≈ 12,7:1 */
+  --borde: #FFFFFF;               /* 21:1 */
+  --borde-suave: #BDBDBD;         /* ≈ 11,2:1 */
+  --foco: #00E5FF;                /* ≈ 13,6:1 */
+  --foco-halo: #000000;
+  --error: #FF6E6E;               /* ≈ 7,7:1 */
+  --error-fondo: #000000;
+  --exito: #8EF0A0;               /* ≈ 15:1 */
+  --exito-fondo: #000000;
+  --advertencia: #FFD54F;         /* ≈ 15:1 */
+  --advertencia-fondo: #000000;
+  --demo-fondo: #000000;
+  --demo-texto: #FFD54F;
+  --sombra: none;
+  --telon: rgba(0, 0, 0, 0.85);
+
+  color-scheme: dark;
+}
+
+/* Ajustes de componentes en alto contraste: bordes visibles en lugar de sombras/fondos */
+html[data-tema="alto-contraste"] .tarjeta,
+html[data-tema="alto-contraste"] .tabla--tarjetas tbody tr,
+html[data-tema="alto-contraste"] .desglose,
+html[data-tema="alto-contraste"] fieldset {
+  border: 2px solid var(--borde);
+}
+
+html[data-tema="alto-contraste"] .tabla th,
+html[data-tema="alto-contraste"] .tabla td {
+  border-block-end-color: var(--borde);
+}
+
+html[data-tema="alto-contraste"] .tabla thead th {
+  border-block-end-color: var(--primario);
+}
+
+html[data-tema="alto-contraste"] .aviso {
+  border-color: currentColor;
+}
+
+html[data-tema="alto-contraste"] dialog,
+html[data-tema="alto-contraste"] .dialogo {
+  border: 3px solid var(--texto);
+}
+
+html[data-tema="alto-contraste"] .pie,
+html[data-tema="alto-contraste"] .cabecera {
+  border-color: var(--primario);
+}
+
+html[data-tema="alto-contraste"] .pie {
+  border-block-start: 2px solid var(--primario);
+}
+
+/* El hover de las filas no debe reducir el contraste */
+html[data-tema="alto-contraste"] .tabla tbody tr:hover,
+html[data-tema="alto-contraste"] .nav-principal__lista a:hover,
+html[data-tema="alto-contraste"] .boton:hover {
+  background-color: #1A1A1A;      /* --texto sobre este fondo ≈ 17,4:1; --primario ≈ 14,3:1 */
+}
+
+html[data-tema="alto-contraste"] .boton--primario:hover,
+html[data-tema="alto-contraste"] .boton[aria-pressed="true"]:hover {
+  background-color: var(--primario-hover);
+  color: var(--primario-texto);
+}
+
+/* ---------- Modo de colores forzados del sistema (p. ej. Contraste alto de Windows) ---------- */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .boton,
+  input,
+  select,
+  textarea {
+    border-color: ButtonText;
+  }
+
+  .boton[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .nav-principal__lista a[aria-current="page"] {
+    border-color: Highlight;
+  }
+}

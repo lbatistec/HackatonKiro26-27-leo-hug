@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Misma política de seguridad de contenidos que la aplicación (Req 18.10): sin scripts en línea. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Pruebas – Fundación Raíces Solidarias</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="tests.css">
+</head>
+<body>
+  <a class="saltar-contenido visualmente-oculto visualmente-oculto--enfocable" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="pruebas-cabecera">
+    <p class="pruebas-cabecera__marca">Fundación Raíces Solidarias · Runner de pruebas</p>
+    <nav aria-label="Enlaces del Runner">
+      <a href="../index.html">Volver a la aplicación</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="pruebas" tabindex="-1">
+    <h1>Pruebas automatizadas</h1>
+    <p>Pruebas de ejemplo y de propiedad (al menos 100 entradas generadas por propiedad) de la lógica de dominio y de la interfaz. Se ejecutan al abrir esta página; no envían datos a ningún sitio.</p>
+
+    <section aria-labelledby="titulo-semilla">
+      <h2 id="titulo-semilla">Semilla</h2>
+      <p>Semilla de esta ejecución: <code id="valor-semilla">—</code>. Con la misma semilla se repiten exactamente los mismos datos generados y contraejemplos.
+        <a id="enlace-repetir" href="tests.html">Repetir con esta semilla</a>.</p>
+      <p id="aviso-semilla" class="aviso aviso--advertencia" hidden></p>
+      <p id="info-filtro" class="aviso aviso--info" hidden></p>
+      <form id="form-semilla" class="pruebas-semilla" novalidate>
+        <div class="campo">
+          <label for="campo-semilla">Ejecutar con otra semilla</label>
+          <input id="campo-semilla" name="semilla" type="text" inputmode="numeric" autocomplete="off" aria-describedby="ayuda-semilla error-semilla">
+          <p id="ayuda-semilla" class="campo__ayuda">Número entero entre 0 y 4294967295.</p>
+          <p id="error-semilla" class="campo__error" hidden></p>
+        </div>
+        <button type="submit" class="boton boton--primario">Ejecutar</button>
+        <a class="boton boton--secundario" href="tests.html">Nueva semilla aleatoria</a>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Resumen</h2>
+      <p id="resumen" class="resumen" role="status" aria-live="polite" aria-atomic="true">Ejecutando pruebas…</p>
+      <div id="bloque-fallos" hidden>
+        <h3>Pruebas fallidas</h3>
+        <ul id="lista-fallos"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-resultados">
+      <h2 id="titulo-resultados">Resultados por suite</h2>
+      <div id="resultados"></div>
+    </section>
+  </main>
+
+  <!-- Zona donde las pruebas renderizan vistas (RS.test.banco()); se vacía tras cada prueba. -->
+  <div id="banco-pruebas" class="banco-pruebas"></div>
+
+  <!--
+    1) Scripts de la aplicación: mismo orden que src/index.html, SIN js/app/main.js
+       (la aplicación no arranca aquí: ni router, ni Store, ni barra de accesibilidad).
+       Si se añade un script a index.html, añádelo aquí en la misma posición.
+  -->
+  <script src="../js/app/namespace.js"></script>
+  <script src="../js/domain/params-fiscales.js"></script>
+  <script src="../js/domain/nif.js"></script>
+  <script src="../js/domain/provincias.js"></script>
+  <script src="../js/domain/importe.js"></script>
+  <script src="../js/domain/importe-letras.js"></script>
+  <script src="../js/domain/mascara.js"></script>
+  <script src="../js/domain/irpf.js"></script>
+  <script src="../js/domain/recurrencia.js"></script>
+  <script src="../js/domain/sociedades.js"></script>
+  <script src="../js/domain/modelo182.js"></script>
+  <script src="../js/domain/winansi.js"></script>
+  <script src="../js/domain/pdf.js"></script>
+  <script src="../js/data/datos-sinteticos.js"></script>
+  <script src="../js/store/schema.js"></script>
+  <script src="../js/store/store.js"></script>
+  <script src="../js/ui/dom.js"></script>
+  <script src="../js/ui/aria-live.js"></script>
+  <script src="../js/ui/dialog.js"></script>
+  <script src="../js/ui/accesibilidad.js"></script>
+  <script src="../js/ui/nav.js"></script>
+  <script src="../js/ui/formato.js"></script>
+  <script src="../js/ui/formulario.js"></script>
+  <script src="../js/ui/rgpd-consentimiento.js"></script>
+  <script src="../js/views/inicio.js"></script>
+  <script src="../js/views/entidad.js"></script>
+  <script src="../js/views/donantes.js"></script>
+  <script src="../js/views/donante-form.js"></script>
+  <script src="../js/views/donante-perfil.js"></script>
+  <script src="../js/views/donaciones.js"></script>
+  <script src="../js/views/donacion-form.js"></script>
+  <script src="../js/views/certificado.js"></script>
+  <script src="../js/views/certificado-anual.js"></script>
+  <script src="../js/views/simulador.js"></script>
+  <script src="../js/views/modelo182.js"></script>
+  <script src="../js/views/datos.js"></script>
+  <script src="../js/views/legal.js"></script>
+  <script src="../js/views/rgpd.js"></script>
+  <script src="../js/app/router.js"></script>
+  <script src="../js/app/a11y-check.js"></script>
+
+  <!-- 2) Motor de pruebas: RS.test (suite/it/prop, aserciones y generadores). -->
+  <script src="test-runner.js"></script>
+
+  <!--
+    3) Ficheros de pruebas. Cada uno es una IIFE que registra suites con RS.test.suite(...).
+       PARA AÑADIR PRUEBAS: crea src/tests/tests-<tema>.js y añade aquí su <script>,
+       siempre ANTES de tests-ui.js. Las suites se ejecutan en este orden.
+  -->
+  <script src="tests-runner.js"></script>     <!-- Autocomprobación del propio Runner (tarea 2.1) -->
+  <script src="tests-nif.js"></script>        <!-- NIF y provincias: propiedades 1-5 (tarea 3.3) -->
+  <script src="tests-importe.js"></script>    <!-- Importes, letras y máscara: propiedades 6, 8-10 (tarea 4.3) -->
+  <script src="tests-store.js"></script>      <!-- Persistencia y correlativo: propiedades 7, 20-22 (tarea 5.2) -->
+  <script src="tests-pdf.js"></script>        <!-- WinAnsi y PDF: propiedades 18-19 (tarea 10.4) -->
+  <script src="tests-irpf.js"></script>       <!-- IRPF y recurrencia: propiedades 11-14 (tarea 14.3) -->
+  <script src="tests-modelo182.js"></script>  <!-- Modelo 182: propiedades 15-17 (tarea 15.3) -->
+  <script src="tests-entidad.js"></script>    <!-- Ficha de la Entidad y RS.formulario (tarea 6.2) -->
+  <script src="tests-consentimiento.js"></script> <!-- Capa RGPD y casilla de Consentimiento (tarea 7.1) -->
+  <script src="tests-donante-form.js"></script> <!-- Alta y edición de Donantes (tarea 7.2) -->
+  <script src="tests-donantes.js"></script>   <!-- Listado y búsqueda de Donantes (tarea 8.1) -->
+  <script src="tests-dominio.js"></script>    <!-- Pruebas de ejemplo de dominio (casos concretos y de borde) -->
+  <script src="tests-inicio.js"></script>     <!-- Portada: pruebas de ejemplo (tarea 6.1) -->
+  <script src="tests-a11y.js"></script>       <!-- Auto-chequeo de accesibilidad sobre vistas (tarea 2.2) -->
+
+  <!-- 4) Interfaz del Runner: SIEMPRE el último. Ejecuta las suites y muestra los resultados. -->
+  <script src="tests-ui.js"></script>
+</body>
+</html>

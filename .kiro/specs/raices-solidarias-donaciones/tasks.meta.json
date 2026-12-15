@@ -1,0 +1,585 @@
+{
+  "pbtResults": {
+    "3.3 Escribir pruebas de propiedad de NIF y provincias": {
+      "status": "passed",
+      "lastRunTimestamp": 1797329791781
+    },
+    "4.3 Escribir pruebas de propiedad de importes, letras y máscara": {
+      "status": "passed",
+      "lastRunTimestamp": 1797329816228
+    },
+    "5.2 Escribir pruebas de propiedad de persistencia y correlativo": {
+      "status": "passed",
+      "lastRunTimestamp": 1797330450522
+    }
+  },
+  "executionHistory": {
+    "1.1 Crear `src/index.html` con la estructura semántica y la carga de scripts": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327542570
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327569773
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327808702
+      }
+    ],
+    "1.2 Crear las hojas de estilo base, layout, componentes, temas y print": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327543674
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327822960
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328296557
+      }
+    ],
+    "1.3 Implementar utilidades de interfaz accesibles": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327543800
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327832846
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328297403
+      }
+    ],
+    "1.4 Implementar el router por hash y el arranque": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327543910
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328314930
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328753126
+      }
+    ],
+    "1.5 Checkpoint - El cascarón carga en `file://`": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544009
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328760756
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328895988
+      }
+    ],
+    "2.1 Crear el motor de aserciones y generadores": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544088
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328909422
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329622505
+      }
+    ],
+    "2.2 Implementar el auto-chequeo de accesibilidad": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544187
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329675823
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330217230
+      }
+    ],
+    "3.1 Implementar parámetros fiscales y validación de NIF": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544285
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328917157
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329623937
+      }
+    ],
+    "3.2 Implementar tabla de provincias por código postal": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544426
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328924069
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329624993
+      }
+    ],
+    "3.3 Escribir pruebas de propiedad de NIF y provincias": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544528
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329654572
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330215209
+      }
+    ],
+    "4.1 Implementar parseo y formateo de importes y enmascarado": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544615
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328932606
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329626446
+      }
+    ],
+    "4.2 Implementar conversión de importe a letras y su parser inverso de respaldo": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544707
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328939912
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329627284
+      }
+    ],
+    "4.3 Escribir pruebas de propiedad de importes, letras y máscara": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544792
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329665530
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330217751
+      }
+    ],
+    "5.1 Implementar esquema, store y datos sintéticos embebidos": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544888
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797329644310
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330214369
+      }
+    ],
+    "5.2 Escribir pruebas de propiedad de persistencia y correlativo": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327544980
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330230628
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330660643
+      }
+    ],
+    "6.1 Implementar la Portada": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545070
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330251295
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330661607
+      }
+    ],
+    "6.2 Implementar la ficha de la Entidad": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545163
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330253959
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330662520
+      }
+    ],
+    "6.3 Checkpoint - Portada y entidad funcionando": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545242
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330670388
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330759456
+      }
+    ],
+    "7.1 Implementar la capa informativa y la casilla de consentimiento reutilizables": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545353
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330774492
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797331049123
+      }
+    ],
+    "7.2 Implementar el formulario de alta y edición de Donantes": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545458
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797331065236
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797331431109
+      }
+    ],
+    "8.1 Implementar el listado y la búsqueda con enmascaramiento": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545554
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797331447941
+      }
+    ],
+    "8.2 Implementar el perfil del Donante": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545659
+      },
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797331461246
+      }
+    ],
+    "9.1 Implementar el formulario de registro de Donación": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545767
+      }
+    ],
+    "9.2 Implementar el histórico de Donaciones": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545874
+      }
+    ],
+    "9.3 Checkpoint - Alta de donantes y donaciones de extremo a extremo": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327545975
+      }
+    ],
+    "10.1 Implementar la codificación WinAnsi y el Generador PDF": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546108
+      }
+    ],
+    "10.2 Implementar la vista previa del certificado individual": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546193
+      }
+    ],
+    "10.3 Conectar impresión y descarga en PDF": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546290
+      }
+    ],
+    "10.4 Escribir pruebas de propiedad de WinAnsi y PDF": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546393
+      }
+    ],
+    "10.5 Checkpoint - Núcleo P1 completo (ficha, donantes, donaciones, certificado imprimible y PDF)": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546496
+      }
+    ],
+    "11.1 Implementar los textos legales y el footer": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546600
+      }
+    ],
+    "11.2 Implementar los derechos de las personas interesadas": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546697
+      }
+    ],
+    "12.1 Implementar la sección «Datos»": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546789
+      }
+    ],
+    "13.1 Implementar el certificado anual agrupado": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546891
+      }
+    ],
+    "14.1 Implementar el cálculo IRPF, la recurrencia y el IS informativo": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327546992
+      }
+    ],
+    "14.2 Implementar la vista del Simulador": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547093
+      }
+    ],
+    "14.3 Escribir pruebas de propiedad del IRPF y la recurrencia": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547216
+      }
+    ],
+    "15.1 Implementar la lógica del Modelo 182 (CSV y TXT)": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547369
+      }
+    ],
+    "15.2 Implementar la vista del Modelo 182": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547452
+      }
+    ],
+    "15.3 Escribir pruebas de propiedad del Modelo 182": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547536
+      }
+    ],
+    "15.4 Checkpoint - Mejoras y desafío P2 completos": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547619
+      }
+    ],
+    "16.1 Escribir `src/README.md` y la copia de datos sintéticos": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547702
+      }
+    ],
+    "16.2 Verificación final de accesibilidad y pruebas": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547784
+      }
+    ],
+    "16.3 Checkpoint final - Aplicación completa y verificada": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797327547870
+      }
+    ],
+    "1. Estructura base, arranque y accesibilidad del cascarón": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797328896102
+      }
+    ],
+    "3. Dominio: parámetros fiscales, NIF y provincias": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330215295
+      }
+    ],
+    "2. Runner de pruebas propio y auto-chequeo de accesibilidad": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330217350
+      }
+    ],
+    "4. Dominio: importes, importe en letras y enmascarado": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330217844
+      }
+    ],
+    "5. Persistencia, esquema y datos sintéticos": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330660763
+      }
+    ],
+    "6. Portada y ficha de la Entidad": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797330759533
+      }
+    ],
+    "7. Consentimiento RGPD y alta/edición de Donantes": [
+      {
+        "executionId": "6ab68bab-23a9-48dc-a2bf-781e7e3c22e2",
+        "chatSessionId": "sess_42852fa3-b973-403f-b3c8-b1908add9151",
+        "timestamp": 1797331431218
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+/*
+ * print.css — Impresión del certificado (Req 7.3, 17.8).
+ *
+ * - Oculta cabecera, navegación, Barra de accesibilidad, pie, botones y regiones de aviso.
+ * - Página A4 con márgenes de 15 mm.
+ * - Texto negro sobre fondo blanco, con independencia del tema activo.
+ * - Sin cortes dentro de los bloques de firma.
+ * - Si la vista contiene un .certificado, solo se imprime el certificado.
+ *   Cualquier otro elemento que no deba imprimirse puede marcarse con .no-imprimir.
+ */
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  /* Tema neutro: negro sobre blanco aunque esté activo el alto contraste */
+  html,
+  html[data-tema="alto-contraste"] {
+    --fondo: #FFFFFF;
+    --superficie: #FFFFFF;
+    --texto: #000000;
+    --texto-suave: #000000;
+    --primario: #000000;
+    --primario-texto: #FFFFFF;
+    --borde: #000000;
+    --borde-suave: #000000;
+    --sombra: none;
+    color-scheme: light;
+    /* El tamaño del texto impreso no depende de la escala de pantalla */
+    font-size: 11pt !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    overflow: visible;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  /* Cromo de la aplicación fuera de la impresión */
+  .saltar-contenido,
+  .cabecera,
+  .nav-principal,
+  .barra-accesibilidad,
+  .pie,
+  footer,
+  .region-aviso,
+  button,
+  .boton,
+  .acciones,
+  .no-imprimir,
+  dialog {
+    display: none !important;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Solo el certificado cuando la vista lo contiene */
+  main:has(.certificado) > :not(.certificado):not(:has(.certificado)) {
+    display: none !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  table,
+  tr,
+  img,
+  svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Las tablas se imprimen como tablas, también si en pantalla eran tarjetas */
+  .tabla-contenedor {
+    overflow: visible;
+  }
+
+  .tabla th,
+  .tabla td {
+    border-block-end: 1px solid #000000;
+  }
+
+  /* Bloques de firma y de datos esenciales sin cortes (Req 7.3) */
+  .certificado__firma,
+  .bloque-firma,
+  .certificado__bloque {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* El certificado ocupa el ancho útil del A4 */
+  .certificado {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+  }
+}

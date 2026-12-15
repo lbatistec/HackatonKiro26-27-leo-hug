@@ -1,6 +1,8 @@
-# Documento de requisitos
+# Requirements Document
 
-## Introducción
+*Documento de requisitos. Los encabezados estructurales en inglés (`Requirements Document`, `Introduction`, `Glossary`, `Requirements`) los exige el validador de formato de Kiro; el resto del documento está en español de España.*
+
+## Introduction
 
 Este documento recoge los requisitos de la aplicación web de gestión de donaciones dinerarias y emisión de certificados fiscales de la **Fundación Raíces Solidarias**, una ONG **ficticia** con domicilio social en Zaragoza.
 
@@ -15,11 +17,37 @@ La aplicación permite a la persona gestora de la entidad:
 
 La aplicación funciona íntegramente en el navegador, sin servidor, con persistencia en `localStorage` y datos sintéticos precargados. Debe cumplir WCAG 2.1 AA, ser responsive desde 320 px hasta 1440 px y respetar el RGPD, la LOPDGDD y la LSSI.
 
+### Restricciones técnicas (stack obligatorio)
+
+Por decisión expresa de la persona usuaria, que prevalece sobre cualquier otra indicación de este documento:
+
+- La aplicación se construye **exclusivamente con HTML5, CSS3 y JavaScript vanilla (ES2020+)**. No se usan frameworks, librerías, npm, herramientas de compilación, CDN ni recursos externos (tampoco fuentes web ni iconos remotos).
+- La aplicación funciona **solo en local**, abriendo `src/index.html` con doble clic (protocolo `file://`). Por eso no se usan ES modules (`type="module"`) ni `fetch` de ficheros locales: el código se reparte en scripts clásicos cargados en un orden fijo, cada uno envuelto en una IIFE que se registra en un único espacio de nombres global (`window.RS`). Los Datos sintéticos van embebidos en un fichero JavaScript.
+- Las mismas carpetas pueden publicarse sin cambios como sitio estático (por ejemplo, GitHub Pages).
+- El PDF se genera con un generador PDF propio escrito en JavaScript; las pruebas se ejecutan con un runner de aserciones propio en `src/tests/tests.html`.
+
+### Identidad de la ONG ficticia
+
+La **Fundación Raíces Solidarias** es una entidad inventada para el prototipo. Cualquier parecido con una entidad real es casual. Su identidad sintética es:
+
+| Dato | Valor ficticio |
+|---|---|
+| Denominación | Fundación Raíces Solidarias |
+| NIF | `G00000000 - FICTICIO` (Valor reservado de demostración; ver Requisito 1) |
+| Misión | Promover la inclusión social y la seguridad alimentaria en los barrios de Zaragoza mediante huertos comunitarios, un banco de semillas y talleres de cocina saludable para familias en situación de vulnerabilidad. |
+| Domicilio social | Calle de los Huertos Imaginarios, 0, bajo · 50099 Zaragoza (Zaragoza) — dirección inexistente |
+| Email de contacto | `contacto@raicessolidarias.example.org` |
+| Inscripción | Registro de Fundaciones de Aragón (ficticio), n.º `RF-ARA-0000-FICTICIO` |
+| Persona firmante | Marta Ejemplo Inventada, Secretaría del Patronato |
+| Delegado de protección de datos | DPO Ficticio Raíces Solidarias · `dpo@raicessolidarias.example.org` |
+
+Estos valores se usan como Datos sintéticos de la ficha de la Entidad (Requisito 1), del Aviso legal y de la Política de privacidad (Requisito 11) y de la Portada (Requisito 20).
+
 ### Prioridades
 
 | Prioridad | Significado | Requisitos |
 |---|---|---|
-| **P1 – Núcleo obligatorio** | Debe funcionar sí o sí antes de abordar cualquier mejora. | 1 a 7, 11 a 18 |
+| **P1 – Núcleo obligatorio** | Debe funcionar sí o sí antes de abordar cualquier mejora. | 1 a 7, 11 a 18, 20 |
 | **P2 – Mejora y desafío** | Se implementa solo cuando todo el núcleo funciona. | 8, 9, 10, 19 (parcial) |
 
 ### Marco normativo de referencia
@@ -37,9 +65,11 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 
 > Los textos legales, cálculos fiscales y formatos de exportación de esta aplicación son **orientativos** y forman parte de un prototipo de hackathon. No sustituyen el asesoramiento profesional ni las especificaciones oficiales vigentes de la AEAT.
 
-## Glosario
+## Glossary
 
-- **Sistema**: la aplicación web de la Fundación Raíces Solidarias que se especifica en este documento.
+*Glosario.*
+
+- **Sistema**: la aplicación web de la Fundación Raíces Solidarias que se especifica en este documento, construida solo con HTML, CSS y JavaScript vanilla y ejecutada en local desde `src/index.html`.
 - **Gestor**: persona usuaria de la aplicación que actúa en nombre de la entidad. Es el único rol del prototipo.
 - **Entidad**: la Fundación Raíces Solidarias, entidad donataria ficticia.
 - **Donante**: persona física o jurídica que realiza donaciones a la Entidad.
@@ -58,10 +88,19 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 - **Datos sintéticos**: datos ficticios generados para la demostración, sin correspondencia con personas o entidades reales.
 - **Almacenamiento local**: `localStorage` del navegador, único mecanismo de persistencia del Sistema.
 - **Barra de accesibilidad**: conjunto de controles en la cabecera para alto contraste, tamaño de texto y lectura en voz alta.
+- **Valor reservado de demostración**: NIF de la Entidad `G00000000 - FICTICIO`, formado por un NIF de persona jurídica con formato y carácter de control válidos (`G00000000`) seguido del Sufijo de demostración.
+- **Sufijo de demostración**: texto literal ` - FICTICIO` que puede seguir al NIF de la Entidad para señalar que es ficticio. No forma parte del NIF a efectos de validación ni de exportación.
+- **Portada**: vista de inicio (`#/inicio`) con la misión de la Entidad y accesos rápidos a las tareas habituales.
+- **Espacio de nombres global**: objeto único `window.RS` en el que se registran todos los módulos JavaScript del Sistema.
+- **Generador PDF**: módulo JavaScript propio del Sistema que escribe ficheros PDF 1.4 sin librerías externas.
+- **Runner de pruebas**: página `src/tests/tests.html` con un mini motor de aserciones propio que ejecuta las pruebas automatizadas en el navegador.
+- **Auto-chequeo de accesibilidad**: script propio del Sistema que inspecciona el DOM y lista incidencias de accesibilidad básicas.
 
 ---
 
-## Requisitos
+## Requirements
+
+*Requisitos.*
 
 ### Requisito 1: Ficha de la Entidad (P1)
 
@@ -69,14 +108,16 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 
 #### Criterios de aceptación
 
-1. EL Sistema DEBERÁ precargar la ficha de la Entidad con los siguientes datos sintéticos: denominación «Fundación Raíces Solidarias», NIF «G00000000 - FICTICIO», domicilio social en Zaragoza (dirección, código postal, localidad y provincia ficticios), email de contacto ficticio y declaración de acogida al régimen fiscal de la Ley 49/2002.
+1. EL Sistema DEBERÁ precargar la ficha de la Entidad con los datos sintéticos de la tabla «Identidad de la ONG ficticia»: denominación «Fundación Raíces Solidarias», NIF «G00000000 - FICTICIO», misión, domicilio social en Zaragoza (dirección inexistente, código postal 50099, localidad Zaragoza y provincia Zaragoza), email de contacto en `example.org`, número de inscripción ficticio en el Registro de Fundaciones y declaración de acogida al régimen fiscal de la Ley 49/2002.
 2. EL Sistema DEBERÁ mostrar en la vista de la ficha la declaración expresa: «La entidad está acogida al régimen fiscal especial del Título II de la Ley 49/2002 y se encuentra incluida entre las entidades beneficiarias del mecenazgo reguladas en el artículo 16 de dicha ley».
 3. CUANDO el Gestor active el botón «Editar ficha», EL Sistema DEBERÁ mostrar un formulario con todos los campos de la Entidad precargados con sus valores actuales.
 4. CUANDO el Gestor guarde la ficha con datos válidos, EL Sistema DEBERÁ persistir los cambios en el Almacenamiento local y anunciar «Ficha de la entidad guardada» mediante una región `aria-live`.
 5. SI la denominación, el NIF, la dirección, el código postal, la localidad o la provincia están vacíos al guardar, ENTONCES EL Sistema DEBERÁ impedir el guardado, marcar cada campo con `aria-invalid="true"`, mostrar un mensaje de error asociado con `aria-describedby` y mover el foco al primer campo erróneo.
-6. SI el NIF de la Entidad no tiene formato de NIF de persona jurídica, ENTONCES EL Sistema DEBERÁ mostrar el error «El NIF de la entidad debe tener formato de persona jurídica (letra + 7 dígitos + carácter de control)».
+6. SI el NIF de la Entidad, una vez retirado el Sufijo de demostración si está presente y normalizado según el criterio 2.13, no tiene formato de NIF de persona jurídica o su carácter de control no es correcto, ENTONCES EL Sistema DEBERÁ mostrar el error «El NIF de la entidad debe tener formato de persona jurídica (letra + 7 dígitos + carácter de control)».
 7. EL Sistema DEBERÁ incluir en la ficha un campo para el nombre y cargo de la persona firmante de los certificados (por ejemplo, «Secretaría del Patronato»), con un valor sintético por defecto.
 8. CUANDO la ficha de la Entidad cambie, EL Sistema DEBERÁ usar los nuevos datos en todos los certificados que se generen a partir de ese momento.
+9. EL Sistema DEBERÁ aceptar como válido el Valor reservado de demostración `G00000000 - FICTICIO`, porque su parte `G00000000` cumple el formato y el carácter de control de persona jurídica; DEBERÁ mostrarlo completo (con el Sufijo de demostración) en pantalla, certificados y PDF, y DEBERÁ usar solo los 9 caracteres `G00000000` en el Modelo 182.
+10. EL Sistema DEBERÁ incluir en la ficha un campo de texto para la misión de la Entidad, que se mostrará en la Portada.
 
 ### Requisito 2: Alta y edición de Donantes (P1)
 
@@ -184,10 +225,12 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 1. EL Sistema DEBERÁ ofrecer en la vista previa los botones «Imprimir» y «Descargar PDF».
 2. CUANDO el Gestor active «Imprimir», EL Sistema DEBERÁ abrir el diálogo de impresión del navegador.
 3. EL Sistema DEBERÁ aplicar una hoja de estilos `@media print` que oculte cabecera, navegación, Barra de accesibilidad, pie de página y botones, y que imprima el certificado en una página A4 con márgenes de al menos 15 mm, texto negro sobre fondo blanco y sin cortes dentro de los bloques de firma.
-4. CUANDO el Gestor active «Descargar PDF», EL Sistema DEBERÁ generar en el navegador, sin servicios externos, un fichero PDF A4 con el mismo contenido que la vista previa y descargarlo directamente.
+4. CUANDO el Gestor active «Descargar PDF», EL Sistema DEBERÁ generar en el navegador, con el Generador PDF propio y sin librerías ni servicios externos, un fichero PDF 1.4 de tamaño A4 (595 × 842 puntos) con el mismo contenido textual que la vista previa, y descargarlo directamente mediante un enlace de descarga con `Blob`.
 5. EL Sistema DEBERÁ nombrar el fichero PDF con el patrón `certificado-<código>-<ejercicio>.pdf`, sin incluir el nombre ni el NIF del Donante.
-6. EL Sistema DEBERÁ generar un PDF con texto seleccionable (no una imagen rasterizada del certificado).
+6. EL Generador PDF DEBERÁ escribir el texto con las fuentes estándar Helvetica y Helvetica-Bold y la codificación WinAnsiEncoding, de modo que el texto sea seleccionable (no una imagen rasterizada) y se representen correctamente las vocales con tilde, la diéresis, la «ñ», la «ç», «¿», «¡», «º», «ª» y el símbolo «€».
 7. SI la generación del PDF falla, ENTONCES EL Sistema DEBERÁ informar del error mediante una región `aria-live="assertive"` y sugerir usar «Imprimir» y guardar como PDF.
+8. CUANDO el contenido del certificado no quepa en una página A4 con márgenes de 15 mm, EL Generador PDF DEBERÁ continuar el texto en una página nueva sin cortar líneas.
+9. SI el texto a escribir en el PDF contiene un carácter no representable en WinAnsiEncoding, ENTONCES EL Generador PDF DEBERÁ sustituirlo por «?» y continuar la generación.
 
 ### Requisito 8: Certificado anual agrupado (P2)
 
@@ -294,14 +337,14 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 #### Criterios de aceptación
 
 1. EL Sistema DEBERÁ guardar todos los datos (Entidad, Donantes, Donaciones, certificados emitidos y preferencias de accesibilidad) en el Almacenamiento local, bajo claves con un prefijo propio y un número de versión del esquema.
-2. CUANDO la aplicación se abra y no existan datos en el Almacenamiento local, EL Sistema DEBERÁ cargar los Datos sintéticos iniciales.
+2. CUANDO la aplicación se abra y no existan datos en el Almacenamiento local, EL Sistema DEBERÁ cargar los Datos sintéticos iniciales, que estarán embebidos en un fichero JavaScript del propio Sistema (sin `fetch` de ficheros locales).
 3. EL Sistema DEBERÁ incluir en los Datos sintéticos iniciales exactamente 5 Donantes ficticios (al menos 1 persona jurídica y al menos 3 personas físicas) y 10 Donaciones ficticias.
 4. EL Sistema DEBERÁ incluir entre los Datos sintéticos al menos un Donante persona física con Donaciones en tres Ejercicios consecutivos (año actual − 2, año actual − 1 y año actual) con importes anuales no decrecientes, de forma que el Simulador IRPF le aplique el tipo de Donante recurrente en el año actual.
 5. EL Sistema DEBERÁ incluir entre los Datos sintéticos al menos una Donación marcada como Donación recurrente y al menos una Donación de cada forma de pago.
 6. EL Sistema DEBERÁ calcular las fechas de los Datos sintéticos de forma relativa al año actual, para que la demo funcione en cualquier fecha.
 7. EL Sistema DEBERÁ usar en los Datos sintéticos NIF ficticios con formato y carácter de control válidos, nombres claramente ficticios, direcciones inexistentes y emails en dominios reservados para ejemplos (`example.org`, `example.com`).
 8. EL Sistema DEBERÁ marcar cada registro sintético con un indicador de demostración y mostrar un distintivo visible «Datos de demostración» en la cabecera mientras existan registros sintéticos.
-9. EL Sistema DEBERÁ ofrecer una sección «Datos» con las acciones «Exportar todos los datos (JSON)», «Importar datos (JSON)» y «Restablecer datos de demostración».
+9. EL Sistema DEBERÁ ofrecer una sección «Datos» con las acciones «Exportar todos los datos (JSON)», «Importar datos (JSON)» (mediante un campo `<input type="file">` y `FileReader`, compatible con `file://`) y «Restablecer datos de demostración».
 10. CUANDO el Gestor active «Restablecer datos de demostración», EL Sistema DEBERÁ pedir confirmación en un diálogo modal accesible y, si se confirma, sustituir todos los datos por los Datos sintéticos iniciales.
 11. SI el fichero importado no es JSON válido o no cumple el esquema esperado, ENTONCES EL Sistema DEBERÁ rechazarlo sin modificar los datos existentes y mostrar el motivo del error.
 12. SI el Almacenamiento local no está disponible o está lleno, ENTONCES EL Sistema DEBERÁ avisar de que los cambios no se conservarán al cerrar el navegador y seguir funcionando en memoria.
@@ -366,13 +409,15 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 #### Criterios de aceptación
 
 1. EL Sistema NO DEBERÁ contener contraseñas, API keys, tokens ni datos personales reales en el código, en los datos ni en el historial del repositorio.
-2. EL Sistema DEBERÁ funcionar sin servidor propio ni servicios externos en tiempo de ejecución; todas las dependencias se empaquetarán en la compilación.
-3. EL Sistema DEBERÁ arrancar en local con un máximo de dos comandos documentados (instalación y arranque) y poder publicarse como sitio estático (por ejemplo, GitHub Pages).
-4. EL Sistema DEBERÁ separar el código en módulos por responsabilidad: dominio (validación de NIF, cálculo fiscal, Modelo 182, importe en letras), persistencia, componentes de interfaz y vistas.
+2. EL Sistema DEBERÁ funcionar sin servidor propio, sin servicios externos y sin dependencias de terceros: solo ficheros HTML5, CSS3 y JavaScript vanilla (ES2020+) escritos para el proyecto, sin frameworks, librerías, npm, paso de compilación ni recursos cargados desde CDN u otros dominios.
+3. EL Sistema DEBERÁ arrancar abriendo `src/index.html` con doble clic en el navegador (protocolo `file://`), sin instalación ni comandos, y DEBERÁ poder publicarse sin cambios como sitio estático (por ejemplo, GitHub Pages).
+4. EL Sistema DEBERÁ separar el código en ficheros JavaScript por responsabilidad: dominio (validación de NIF, cálculo fiscal, Modelo 182, importe en letras, Generador PDF), persistencia, componentes de interfaz y vistas.
 5. EL Sistema DEBERÁ mostrar el texto introducido por las personas usuarias de forma segura, sin interpretarlo como HTML, para evitar inyección de código (XSS).
 6. EL Sistema DEBERÁ validar y sanear los datos importados desde ficheros JSON antes de guardarlos.
-7. EL Sistema DEBERÁ incluir pruebas automatizadas de la lógica de dominio: validación de NIF, cálculo de la deducción IRPF y de la recurrencia, conversión de importes a letras, enmascaramiento y generación del Modelo 182.
-8. EL Sistema DEBERÁ incluir un análisis automatizado de accesibilidad de las vistas principales (por ejemplo, con axe-core) sin infracciones de nivel A ni AA.
+7. EL Sistema DEBERÁ incluir pruebas automatizadas de la lógica de dominio (validación de NIF, cálculo de la deducción IRPF y de la recurrencia, conversión de importes a letras, enmascaramiento, generación del Modelo 182 y Generador PDF) en el Runner de pruebas `src/tests/tests.html`, abrible con doble clic, que muestre el resultado de cada prueba y el resumen en una región `aria-live` y en una lista legible con lector de pantalla.
+8. EL Sistema DEBERÁ incluir un Auto-chequeo de accesibilidad propio, ejecutable desde el Runner de pruebas y desde la consola del navegador (`RS.a11yCheck()`), que liste imágenes sin `alt`, campos de formulario sin `<label>` asociado, botones y enlaces sin nombre accesible, más de un `<h1>` y saltos de nivel de encabezado; y una checklist de verificación manual WCAG 2.1 AA en `src/README.md`.
+9. EL Sistema DEBERÁ cargar sus ficheros JavaScript como scripts clásicos (sin `type="module"`) en un orden fijo declarado en `src/index.html`, con cada fichero envuelto en una función autoejecutable (IIFE) que registre su API en el Espacio de nombres global `window.RS`.
+10. EL Sistema DEBERÁ declarar una política de seguridad de contenidos mediante `<meta http-equiv="Content-Security-Policy">` compatible con `file://` que bloquee conexiones de red, objetos incrustados, cambios de URL base y envíos de formularios a otros destinos (`connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`).
 
 ### Requisito 19: Documentación del proyecto (P1 para arranque y checklists; P2 para el guion del pitch)
 
@@ -380,12 +425,26 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 
 #### Criterios de aceptación
 
-1. EL Sistema DEBERÁ incluir un `README.md` con: descripción del proyecto, requisitos previos, instrucciones de instalación, arranque, pruebas, compilación y despliegue, y estructura de carpetas.
-2. EL `README.md` DEBERÁ incluir una checklist de accesibilidad WCAG 2.1 AA con cada criterio verificado y cómo se ha comprobado.
-3. EL `README.md` DEBERÁ incluir una checklist de diseño responsive con los anchos probados (320, 375, 768, 1024 y 1440 px).
-4. EL `README.md` DEBERÁ incluir un guion resumido para un pitch de 3 minutos: a quién ayuda, qué problema resuelve, cómo se ha construido con Kiro (specs, steering, hooks) y qué impacto tiene.
-5. EL `README.md` DEBERÁ explicar la trazabilidad entre requisitos, tareas y código, y enlazar a la carpeta de especificaciones `.kiro/specs/raices-solidarias-donaciones/`.
-6. EL `README.md` DEBERÁ indicar de forma destacada que todos los datos son sintéticos y que los textos legales y cálculos fiscales son orientativos.
+1. EL Sistema DEBERÁ incluir un fichero `src/README.md` con: descripción del proyecto y de la ONG ficticia, requisitos previos (solo un navegador actual), instrucciones de arranque (abrir `src/index.html`), ejecución de pruebas (abrir `src/tests/tests.html`), publicación como sitio estático y estructura de carpetas. El `Readme.md` de la raíz del repositorio es el briefing del hackathon y DEBERÁ conservarse sin modificaciones.
+2. EL `src/README.md` DEBERÁ incluir una checklist de accesibilidad WCAG 2.1 AA con cada criterio verificado y cómo se ha comprobado (manualmente o con el Auto-chequeo de accesibilidad).
+3. EL `src/README.md` DEBERÁ incluir una checklist de diseño responsive con los anchos probados (320, 375, 768, 1024 y 1440 px).
+4. EL `src/README.md` DEBERÁ incluir un guion resumido para un pitch de 3 minutos: a quién ayuda, qué problema resuelve, cómo se ha construido con Kiro (specs, steering, hooks) y qué impacto tiene.
+5. EL `src/README.md` DEBERÁ explicar la trazabilidad entre requisitos, tareas y código, y enlazar a la carpeta de especificaciones `.kiro/specs/raices-solidarias-donaciones/`.
+6. EL `src/README.md` DEBERÁ indicar de forma destacada que todos los datos son sintéticos y que los textos legales y cálculos fiscales son orientativos.
+7. EL Sistema DEBERÁ incluir en `data/datos-sinteticos.json` una copia legible (JSON con sangría) de los Datos sintéticos iniciales, equivalente a la embebida en el fichero JavaScript, con las fechas de ejemplo resueltas para un año de referencia indicado en el propio fichero.
+
+### Requisito 20: Portada e identidad de la ONG ficticia (P1)
+
+**Historia de usuario:** Como Gestor, quiero una página de inicio con la misión de la Entidad y accesos rápidos, para empezar cada tarea en un solo paso y presentar la ONG en la demo.
+
+#### Criterios de aceptación
+
+1. CUANDO la aplicación se abra sin ruta en la dirección o con una ruta desconocida, EL Sistema DEBERÁ mostrar la Portada (`#/inicio`).
+2. EL Sistema DEBERÁ mostrar en la Portada un `<h1>` con la denominación de la Entidad, la misión guardada en la ficha de la Entidad y la indicación «Entidad ficticia creada para un prototipo de demostración».
+3. EL Sistema DEBERÁ mostrar en la Portada accesos rápidos, como enlaces con texto visible, a «Dar de alta un donante», «Registrar una donación», «Emitir un certificado», «Simular deducción IRPF» y «Exportar Modelo 182».
+4. EL Sistema DEBERÁ mostrar en la Portada un resumen del Ejercicio en curso con el número de Donantes, el número de Donaciones y el importe total recibido.
+5. EL Sistema DEBERÁ incluir «Inicio» como primer elemento de la navegación principal.
+6. EL Sistema DEBERÁ mostrar en la cabecera de todas las vistas un logotipo propio en SVG embebido (sin recursos externos), con texto alternativo «Fundación Raíces Solidarias (entidad ficticia)».
 
 ---
 
@@ -405,5 +464,6 @@ La aplicación funciona íntegramente en el navegador, sin servidor, con persist
 | Diseño responsive | 17 |
 | Protección de datos (RGPD, LOPDGDD, LSSI) | 2.17, 3, 11, 12, 13 |
 | Datos sintéticos | 14 |
-| Buenas prácticas y seguridad | 18 |
+| Buenas prácticas y seguridad (solo HTML, CSS y JS, local) | 18 |
 | README, checklists y pitch | 19 |
+| ONG inventada y portada | 1, 20 |

@@ -1,0 +1,98 @@
+/*
+ * certificado.css — Estilo base de la vista previa del certificado en pantalla (Req 6.13, 17.8).
+ *
+ * En pantalla el certificado se ajusta al ancho disponible (fluido en móvil) con aspecto de hoja.
+ * La impresión A4 la controla print.css y el PDF lo compone js/domain/pdf.js,
+ * por lo que estos estilos no alteran el formato A4.
+ * Las vistas de certificado (tareas posteriores) pueden ampliar esta hoja.
+ *
+ * Estructura esperada:
+ *   <article class="certificado">
+ *     <header class="certificado__cabecera">…</header>
+ *     <p class="certificado__marca-demo">DOCUMENTO DE DEMOSTRACIÓN</p>
+ *     <section class="certificado__bloque">…</section>
+ *     <div class="certificado__firma">…</div>
+ *   </article>
+ */
+
+.certificado {
+  width: 100%;
+  max-width: 48rem;              /* proporción aproximada de un A4 en pantalla */
+  margin: var(--esp-4) auto;
+  padding: var(--esp-4);
+  border: 1px solid var(--borde);
+  background-color: var(--fondo);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .certificado {
+    padding: var(--esp-6) var(--esp-7);
+  }
+}
+
+.certificado__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding-block-end: var(--esp-3);
+  margin-block-end: var(--esp-4);
+  border-block-end: 2px solid var(--primario);
+}
+
+.certificado h1,
+.certificado__titulo {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-block: var(--esp-4);
+}
+
+.certificado h2 {
+  font-size: 1.125rem;
+}
+
+/* Marca de documento de demostración: texto visible, no solo color */
+.certificado__marca-demo {
+  margin-block: var(--esp-3);
+  padding: var(--esp-2);
+  border: 2px dashed var(--demo-texto);
+  color: var(--demo-texto);
+  background-color: var(--demo-fondo);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.certificado__bloque {
+  margin-block-end: var(--esp-4);
+}
+
+.certificado__importe {
+  font-weight: 700;
+}
+
+.certificado__firma {
+  margin-block-start: var(--esp-6);
+  padding-block-start: var(--esp-5);
+  text-align: end;
+}
+
+.certificado__pie {
+  margin-block-start: var(--esp-5);
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+@media print {
+  .certificado h1,
+  .certificado__titulo {
+    font-size: 16pt;
+  }
+
+  .certificado__marca-demo {
+    border: 2px dashed #000000 !important;
+  }
+}

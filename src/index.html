@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Política de seguridad de contenidos (Req 18.10).
+    'self' permite los scripts y hojas de estilo locales también al abrir la página
+    con doble clic (file://); comprobado en Chrome sin avisos de CSP en consola.
+    No se permiten scripts, estilos en línea ni atributos style: todo va en ficheros .js y .css.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gestión de donaciones y certificados fiscales de la Fundación Raíces Solidarias, entidad ficticia creada para un prototipo de demostración.">
+  <meta name="referrer" content="no-referrer">
+  <title>Inicio – Fundación Raíces Solidarias</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/certificado.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <!-- Primer elemento enfocable de la página (Req 15.3) -->
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="cabecera__marca">
+      <a class="cabecera__inicio" href="#/inicio">
+        <!-- Logotipo propio embebido, sin recursos externos (Req 20.6) -->
+        <svg class="logo" width="48" height="48" viewBox="0 0 64 64" role="img" aria-labelledby="logo-titulo" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <title id="logo-titulo">Fundación Raíces Solidarias (entidad ficticia)</title>
+          <circle cx="32" cy="32" r="31" fill="#1B5E3A"/>
+          <path d="M32 34 C32 24 26 18 17 17 C17 27 23 33 32 34 Z" fill="#A5D6A7"/>
+          <path d="M32 30 C32 20 38 14 47 13 C47 23 41 29 32 30 Z" fill="#C8E6C9"/>
+          <line x1="32" y1="18" x2="32" y2="40" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="40" x2="52" y2="40" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M32 40 L32 52 M32 44 L24 52 M32 44 L40 52 M32 48 L28 55 M32 48 L36 55" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="cabecera__nombre">Fundación Raíces Solidarias</span>
+      </a>
+    </div>
+
+    <!-- Barra de accesibilidad (Req 16.1). La lógica la añade js/ui/accesibilidad.js -->
+    <div class="barra-accesibilidad" role="group" aria-label="Barra de accesibilidad">
+      <button type="button" id="btn-alto-contraste" class="boton boton--a11y" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-aumentar-texto" class="boton boton--a11y">Aumentar texto</button>
+      <button type="button" id="btn-reducir-texto" class="boton boton--a11y">Reducir texto</button>
+      <button type="button" id="btn-leer-voz" class="boton boton--a11y" aria-describedby="leer-voz-ayuda">Leer en voz alta</button>
+      <p id="leer-voz-ayuda" class="barra-accesibilidad__ayuda" hidden></p>
+    </div>
+
+    <!-- Navegación principal; en móvil se pliega en un menú hamburguesa (Req 17.3) -->
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <button type="button" class="nav-principal__conmutador boton" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-principal__icono" aria-hidden="true">☰</span>
+        <span>Menú</span>
+      </button>
+      <ul id="menu-principal" class="nav-principal__lista">
+        <li><a href="#/inicio">Inicio</a></li>
+        <li><a href="#/entidad">Entidad</a></li>
+        <li><a href="#/donantes">Donantes</a></li>
+        <li><a href="#/donaciones">Donaciones</a></li>
+        <li><a href="#/certificados">Certificados</a></li>
+        <li><a href="#/simulador">Simulador IRPF</a></li>
+        <li><a href="#/modelo182">Modelo 182</a></li>
+        <li><a href="#/datos">Datos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenedor de las vistas; el router sustituye su contenido (Req 15.7) -->
+  <main id="contenido" tabindex="-1">
+    <h1 tabindex="-1">Fundación Raíces Solidarias</h1>
+    <p>Cargando la aplicación…</p>
+    <noscript>
+      <p>Esta aplicación necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</p>
+    </noscript>
+  </main>
+
+  <footer class="pie">
+    <nav class="pie__legal" aria-label="Información legal">
+      <ul>
+        <li><a href="#/legal/aviso">Aviso legal</a></li>
+        <li><a href="#/legal/privacidad">Política de privacidad</a></li>
+        <li><a href="#/legal/cookies">Política de cookies</a></li>
+      </ul>
+    </nav>
+    <p class="pie__nota">Fundación Raíces Solidarias es una entidad ficticia. Prototipo de demostración con datos 100 % sintéticos.</p>
+
+    <!-- Regiones de anuncios para lectores de pantalla (las usa js/ui/aria-live.js) -->
+    <div id="aviso-polite" class="region-aviso" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="aviso-assertive" class="region-aviso region-aviso--alerta" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  </footer>
+
+  <!--
+    Scripts clásicos (sin type="module") en orden fijo: el orden define las dependencias (Req 18.9).
+    Cada fichero es una IIFE que registra su API en window.RS.
+  -->
+  <!-- 0. Núcleo del espacio de nombres -->
+  <script src="js/app/namespace.js"></script>
+  <!-- 1. Dominio (funciones puras, sin dependencias de DOM ni Store) -->
+  <script src="js/domain/params-fiscales.js"></script>
+  <script src="js/domain/nif.js"></script>
+  <script src="js/domain/provincias.js"></script>
+  <script src="js/domain/importe.js"></script>
+  <script src="js/domain/importe-letras.js"></script>
+  <script src="js/domain/mascara.js"></script>
+  <script src="js/domain/irpf.js"></script>
+  <script src="js/domain/recurrencia.js"></script>
+  <script src="js/domain/sociedades.js"></script>
+  <script src="js/domain/modelo182.js"></script>
+  <script src="js/domain/winansi.js"></script>
+  <script src="js/domain/pdf.js"></script>
+  <!-- 2. Datos sintéticos -->
+  <script src="js/data/datos-sinteticos.js"></script>
+  <!-- 3. Persistencia -->
+  <script src="js/store/schema.js"></script>
+  <script src="js/store/store.js"></script>
+  <!-- 4. Componentes de interfaz -->
+  <script src="js/ui/dom.js"></script>
+  <script src="js/ui/aria-live.js"></script>
+  <script src="js/ui/dialog.js"></script>
+  <script src="js/ui/accesibilidad.js"></script>
+  <script src="js/ui/nav.js"></script>
+  <script src="js/ui/formato.js"></script>
+  <script src="js/ui/formulario.js"></script>
+  <script src="js/ui/rgpd-consentimiento.js"></script>
+  <!-- 5. Vistas -->
+  <script src="js/views/inicio.js"></script>
+  <script src="js/views/entidad.js"></script>
+  <script src="js/views/donantes.js"></script>
+  <script src="js/views/donante-form.js"></script>
+  <script src="js/views/donante-perfil.js"></script>
+  <script src="js/views/donaciones.js"></script>
+  <script src="js/views/donacion-form.js"></script>
+  <script src="js/views/certificado.js"></script>
+  <script src="js/views/certificado-anual.js"></script>
+  <script src="js/views/simulador.js"></script>
+  <script src="js/views/modelo182.js"></script>
+  <script src="js/views/datos.js"></script>
+  <script src="js/views/legal.js"></script>
+  <script src="js/views/rgpd.js"></script>
+  <!-- 6. App: router y arranque (último) -->
+  <script src="js/app/router.js"></script>
+  <script src="js/app/a11y-check.js"></script>
+  <script src="js/app/main.js"></script>
+</body>
+</html>
